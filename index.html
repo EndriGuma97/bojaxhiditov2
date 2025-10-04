@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gips Lyerje Elektrike - Shërbimet Profesionale</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary: #ec4899;
+        --accent: #14b8a6;
+        --dark: #1e293b;
+        --light: #f8fafc;
+        --glass: rgba(255, 255, 255, 0.1);
+        --glass-border: rgba(255, 255, 255, 0.2);
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--dark);
+      }
+
+      /* Floating Particles Background */
+      .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .particle {
+        position: absolute;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.8) 0%,
+          rgba(255, 255, 255, 0) 70%
+        );
+        border-radius: 50%;
+        animation: float 20s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0) scale(1);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.4;
+        }
+        90% {
+          opacity: 0.4;
+        }
+        100% {
+          transform: translateY(-100vh) translateX(100px) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      nav.scrolled {
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        height: 60px; /* Increased size */
+        width: 60px; /* Made equal to height for a circle */
+        border-radius: 50%; /* Made circular */
+        object-fit: cover; /* Ensures image fits well */
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        animation: logoFloat 3s ease-in-out infinite;
+      }
+
+      @keyframes logoFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      .nav-menu {
+        display: none;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-menu a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      nav.scrolled .nav-menu a {
+        color: var(--dark);
+      }
+
+      .nav-menu a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-menu a:hover::after {
+        width: 100%;
+      }
+
+      .mobile-menu-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+
+      .hamburger {
+        width: 25px;
+        height: 2px;
+        background: white;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      nav.scrolled .hamburger {
+        background: var(--dark);
+      }
+
+      .hamburger::before,
+      .hamburger::after {
+        content: "";
+        position: absolute;
+        width: 25px;
+        height: 2px;
+        background: white;
+        transition: all 0.3s ease;
+      }
+
+      nav.scrolled .hamburger::before,
+      nav.scrolled .hamburger::after {
+        background: var(--dark);
+      }
+
+      .hamburger::before {
+        top: -8px;
+      }
+
+      .hamburger::after {
+        bottom: -8px;
+      }
+
+      .mobile-menu-btn.active .hamburger {
+        background: transparent;
+      }
+
+      .mobile-menu-btn.active .hamburger::before {
+        transform: rotate(45deg);
+        top: 0;
+      }
+
+      .mobile-menu-btn.active .hamburger::after {
+        transform: rotate(-45deg);
+        bottom: 0;
+      }
+
+      /* Mobile Menu */
+      .mobile-menu {
+        position: fixed;
+        top: 75px; /* Adjusted for larger logo */
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        transform: translateY(-150%);
+        transition: transform 0.3s ease;
+        z-index: 999;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .mobile-menu.active {
+        transform: translateY(0);
+      }
+
+      .mobile-menu ul {
+        list-style: none;
+        padding: 2rem;
+      }
+
+      .mobile-menu a {
+        color: var(--dark);
+        text-decoration: none;
+        font-weight: 500;
+        display: block;
+        padding: 1rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .mobile-menu a:hover {
+        background: rgba(99, 102, 241, 0.1);
+        padding-left: 2rem;
+      }
+
+      /* Hero Section */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem 1rem 2rem;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        text-align: center;
+        z-index: 10;
+        animation: heroFadeIn 1s ease-out;
+      }
+
+      @keyframes heroFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-image {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: top center;
+        border: 5px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        margin-bottom: 2rem;
+        animation: imageFloat 4s ease-in-out infinite;
+      }
+
+      @keyframes imageFloat {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-10px) scale(1.02);
+        }
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero .tagline {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 2rem;
+        font-weight: 300;
+      }
+
+      .cta-button {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .cta-button:hover::before {
+        left: 100%;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+      }
+
+      /* Secondary Hero Image */
+      .secondary-hero {
+        padding: 3rem 1rem;
+        text-align: center;
+      }
+
+      .secondary-hero img {
+        width: 90%;
+        max-width: 400px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        animation: fadeInUp 1s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Services Section */
+      .services {
+        padding: 4rem 1rem;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 30px 30px 0 0;
+        margin-top: -30px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 3rem;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .service-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+
+      .service-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+
+      .service-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: iconBounce 2s ease-in-out infinite;
+      }
+
+      @keyframes iconBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      .service-card h3 {
+        font-size: 1.5rem;
+        color: var(--dark);
+        margin-bottom: 1rem;
+      }
+
+      .service-description {
+        color: #64748b;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .price {
+        font-size: 1.8rem;
+        font-weight: 900;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+      }
+
+      .features {
+        list-style: none;
+      }
+
+      .features li {
+        padding: 0.5rem 0;
+        color: #475569;
+        position: relative;
+        padding-left: 1.5rem;
+      }
+
+      .features li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-weight: bold;
+      }
+
+      /* Contact Section */
+      .contact {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        padding: 4rem 1rem;
+        color: white;
+        text-align: center;
+      }
+
+      .contact h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .contact-info {
+        max-width: 600px;
+        margin: 2rem auto;
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      .contact-item {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 1.5rem;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .contact-item:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.05);
+      }
+
+      .contact-item a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.1rem;
+      }
+
+      .contact-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 2rem 1rem;
+        text-align: center;
+      }
+
+      /* Scroll to Top Button */
+      .scroll-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        opacity: 0;
+        transform: translateY(100px);
+        transition: all 0.3s ease;
+        z-index: 100;
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+      }
+
+      .scroll-top.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .scroll-top:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+      }
+
+      /* Responsive Design */
+      @media (min-width: 768px) {
+        .nav-menu {
+          display: flex;
+        }
+
+        .mobile-menu-btn {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 4rem;
+        }
+
+        .hero-image {
+          width: 250px;
+          height: 250px;
+        }
+
+        .services-grid {
+          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero h1 {
+          font-size: 5rem;
+        }
+
+        .hero-image {
+          width: 350px; /* Increased size */
+          height: 350px; /* Increased size */
+        }
+      }
+
+      /* Loading Animation */
+      .loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+
+      .loading.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loading" id="loading">
+      <div class="loading-spinner"></div>
+    </div>
+
+    <div class="particles" id="particles"></div>
+
+    <nav id="navbar">
+      <div class="nav-container">
+        <img src="logo.png" alt="Gips Lyerje Elektrike" class="logo" />
+        <ul class="nav-menu">
+          <li><a href="#home">Kryefaqja</a></li>
+          <li><a href="#services">Shërbimet</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <div class="hamburger"></div>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#home">Kryefaqja</a></li>
+        <li><a href="#services">Shërbimet</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+    </div>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <img src="dito.png" alt="Dito" class="hero-image" />
+        <h1>Gips Lyerje Elektrike</h1>
+        <p class="tagline">
+          Punime Gipsi, Lyerje & Shërbime Elektrike Profesionale
+        </p>
+        <a href="#services" class="cta-button">Zbulo Shërbimet</a>
+      </div>
+    </section>
+
+    <section class="secondary-hero">
+      <img src="dito2.png" alt="Punime gipsi dhe lyerje profesionale" />
+    </section>
+
+    <section class="services" id="services">
+      <h2 class="section-title">Lista e Çmimeve</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🏗️</div>
+          <h3>Punime Tavanesh Gipsi</h3>
+          <p class="service-description">
+            Instalim profesional i tavaneve të gipsit me cilësi të lartë dhe
+            finishe perfekte.
+          </p>
+          <div class="price">2,000 Lekë/m²</div>
+          <ul class="features">
+            <li>Përfshin bazën e materialeve</li>
+            <li>Përfshin punën (haka)</li>
+            <li>Instalim profesional</li>
+            <li>Garanci cilësie</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Patinime</h3>
+          <p class="service-description">
+            Teknika të avancuara patinimesh për një pamje elegante dhe moderne
+            të mureve tuaja.
+          </p>
+          <div class="price">700 Lekë/m²</div>
+          <ul class="features">
+            <li>Përfshin bazën e materialeve</li>
+            <li>Përfshin punën (haka)</li>
+            <li>Teknika moderne</li>
+            <li>Ngjyra premium</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">✨</div>
+          <h3>Punime Dekorative</h3>
+          <p class="service-description">
+            Dizajne kreative dhe dekorime të specializuara për të transformuar
+            hapësirat tuaja.
+          </p>
+          <div class="price">1,500 Lekë/m²</div>
+          <ul class="features">
+            <li>Përfshin punën (haka)</li>
+            <li>Përfshin bazën e materialeve</li>
+            <li>Dizajn i personalizuar</li>
+            <li>Materiale premium</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Lyerje e Thjeshtë</h3>
+          <p class="service-description">
+            Lyerje profesionale me të bardhë për një pamje të pastër dhe
+            elegante.
+          </p>
+          <div class="price">100 Lekë/m²</div>
+          <ul class="features">
+            <li>Ngjyrë e bardhë cilësore</li>
+            <li>Përgatitje sipërfaqeje</li>
+            <li>Aplikim profesional</li>
+            <li>Finish i përkryer</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🌈</div>
+          <h3>Lyerje me Ngjyra</h3>
+          <p class="service-description">
+            Lyerje me ngjyra të ndryshme për të personalizuar hapësirat tuaja.
+          </p>
+          <div class="price">150 Lekë/m²</div>
+          <ul class="features">
+            <li>Ngjyra premium të zgjedhura</li>
+            <li>Konsulencë ngjyrash</li>
+            <li>Aplikim i saktë</li>
+            <li>Rezultat i qëndrueshëm</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🏠</div>
+          <h3>Lyerje e Parë (Hyrje e Re)</h3>
+          <p class="service-description">
+            Lyerje komplette për ambiente të reja ose renovime të plota.
+          </p>
+          <div class="price">200 Lekë/m²</div>
+          <ul class="features">
+            <li>Primer dhe baze</li>
+            <li>Dy shtresa lyerjeje</li>
+            <li>Përgatitje e plotë</li>
+            <li>Garanci e plotë</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Bojaxhi</h3>
+          <p class="service-description">
+            Shërbime lyerjesh profesionale për interierin dhe eksterierin e
+            objekteve tuaja.
+          </p>
+          <div class="price">Çmim me marrëveshje</div>
+          <ul class="features">
+            <li>Konsulencë falas</li>
+            <li>Materiale cilësore</li>
+            <li>Teknika profesionale</li>
+            <li>Finish i përkryer</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Punime Elektrike</h3>
+          <p class="service-description">
+            Instalime dhe riparime elektrike të sigurta dhe në përputhje me
+            standardet.
+          </p>
+          <div class="price">Çmim me marrëveshje</div>
+          <ul class="features">
+            <li>Vlerësim falas</li>
+            <li>Materiale certifikuara</li>
+            <li>Punë e sigurt</li>
+            <li>Garanci shërbimi</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Kontaktoni me Ne</h2>
+      <p>Jemi gati të realizojmë projektin tuaj me cilësinë më të lartë</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-label">📞 Telefon</div>
+          <a href="tel:+35569658183">+355 69 658 8183</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">📧 Email</div>
+          <a href="mailto:indritkapllanaj61@gmail.com"
+            >indritkapllanaj61@gmail.com</a
+          >
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">📍 Adresa</div>
+          <a href="#">Tiranë, Shqipëri</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        &copy; 2024 Gips Lyerje Elektrike. Të gjitha të drejtat e rezervuara.
+      </p>
+      <p>📞 +355 69 658 8183 | 📧 indritkapllanaj61@gmail.com</p>
+    </footer>
+
+    <a href="#home" class="scroll-top" id="scrollTop">
+      <span style="font-size: 24px">↑</span>
+    </a>
+
+    <script>
+      // Generate floating particles
+      const particlesContainer = document.getElementById("particles");
+      const particleCount = 15;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement("div");
+        particle.className = "particle";
+        particle.style.width = Math.random() * 20 + 10 + "px";
+        particle.style.height = particle.style.width;
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.animationDelay = Math.random() * 20 + "s";
+        particle.style.animationDuration = Math.random() * 20 + 20 + "s";
+        particlesContainer.appendChild(particle);
+      }
+
+      // Hide loading screen
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loading").classList.add("hidden");
+        }, 500);
+      });
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenuBtn.classList.toggle("active");
+        mobileMenu.classList.toggle("active");
+      });
+
+      // Close mobile menu when link clicked
+      document.querySelectorAll(".mobile-menu a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenuBtn.classList.remove("active");
+          mobileMenu.classList.remove("active");
+        });
+      });
+
+      // Navbar scroll effect
+      const navbar = document.getElementById("navbar");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      // Scroll to top button
+      const scrollTop = document.getElementById("scrollTop");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          scrollTop.classList.add("visible");
+        } else {
+          scrollTop.classList.remove("visible");
+        }
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Intersection Observer for animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Observe service cards
+      document.querySelectorAll(".service-card").forEach((card) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(30px)";
+        card.style.transition = "all 0.6s ease";
+        observer.observe(card);
+      });
+
+      // Dynamic gradient animation
+      let gradientAngle = 135;
+      setInterval(() => {
+        gradientAngle += 0.5;
+        if (gradientAngle >= 360) gradientAngle = 0;
+        document.body.style.background = `linear-gradient(${gradientAngle}deg, #667eea 0%, #764ba2 100%)`;
+      }, 50);
+    </script>
+  </body>
+</html>
