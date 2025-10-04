@@ -3,14 +3,106 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gips Lyerje Elektrike - Shërbimet Profesionale</title>
+
+    <title>
+      Gips Lyerje Elektrike Tiranë | Shërbime Profesionale Gipsi & Elektrike
+    </title>
+    <meta
+      name="description"
+      content="Ofrojmë shërbime profesionale për punime gipsi, lyerje, patinime, dhe punime elektrike në Tiranë. Cilësi e garantuar dhe çmime konkurruese. Kontaktoni për një vlerësim falas!"
+    />
+    <meta
+      name="keywords"
+      content="punime gipsi tirane, lyerje tirane, elektricist tirane, bojaxhi profesional, rinovim shtepie, patinime muri, tavane gipsi, shërbime elektrike"
+    />
+    <link rel="canonical" href="https://www.gipslyerjeelektrike.al/" />
+    <meta
+      property="og:title"
+      content="Gips Lyerje Elektrike Tiranë | Shërbime Profesionale"
+    />
+    <meta
+      property="og:description"
+      content="Punime cilësore gipsi, lyerje, patinime dhe shërbime elektrike në Tiranë."
+    />
+    <meta
+      property="og:image"
+      content="https://www.gipslyerjeelektrike.al/dito2.png"
+    />
+    <meta property="og:url" content="https://www.gipslyerjeelektrike.al/" />
+    <meta property="og:type" content="website" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HomeAndConstructionBusiness",
+        "name": "Gips Lyerje Elektrike",
+        "image": "https://www.gipslyerjeelektrike.al/logo.png",
+        "@id": "",
+        "url": "https://www.gipslyerjeelektrike.al/",
+        "telephone": "+355696588183",
+        "email": "indritkapllanaj61@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Tiranë",
+          "addressLocality": "Tiranë",
+          "postalCode": "1001",
+          "addressCountry": "AL"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Tiranë"
+        },
+        "description": "Shërbime profesionale për punime gipsi, lyerje, patinime, punime dekorative dhe instalime elektrike në Tiranë dhe rrethina.",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Shërbimet",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Punime Tavanesh Gipsi"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Patinime"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Punime Dekorative"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Lyerje"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Punime Elektrike"
+              }
+            }
+          ]
+        }
+      }
+    </script>
+
     <style>
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
-
       :root {
         --primary: #6366f1;
         --primary-dark: #4f46e5;
@@ -21,7 +113,9 @@
         --glass: rgba(255, 255, 255, 0.1);
         --glass-border: rgba(255, 255, 255, 0.2);
       }
-
+      html {
+        scroll-behavior: smooth;
+      }
       body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
           Oxygen, Ubuntu, sans-serif;
@@ -30,7 +124,6 @@
         overflow-x: hidden;
         color: var(--dark);
       }
-
       /* Floating Particles Background */
       .particles {
         position: fixed;
@@ -42,7 +135,6 @@
         overflow: hidden;
         z-index: 1;
       }
-
       .particle {
         position: absolute;
         background: radial-gradient(
@@ -53,7 +145,6 @@
         border-radius: 50%;
         animation: float 20s infinite ease-in-out;
       }
-
       @keyframes float {
         0%,
         100% {
@@ -71,9 +162,8 @@
           opacity: 0;
         }
       }
-
       /* Navigation */
-      nav {
+      header {
         position: fixed;
         top: 0;
         width: 100%;
@@ -83,12 +173,10 @@
         z-index: 1000;
         transition: all 0.3s ease;
       }
-
-      nav.scrolled {
+      header.scrolled {
         background: rgba(255, 255, 255, 0.95);
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
       }
-
       .nav-container {
         max-width: 1200px;
         margin: 0 auto;
@@ -97,7 +185,6 @@
         justify-content: space-between;
         align-items: center;
       }
-
       .logo {
         height: 60px; /* Increased size */
         width: 60px; /* Made equal to height for a circle */
@@ -106,7 +193,6 @@
         filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
         animation: logoFloat 3s ease-in-out infinite;
       }
-
       @keyframes logoFloat {
         0%,
         100% {
@@ -116,13 +202,11 @@
           transform: translateY(-5px);
         }
       }
-
       .nav-menu {
         display: none;
         list-style: none;
         gap: 2rem;
       }
-
       .nav-menu a {
         color: white;
         text-decoration: none;
@@ -130,11 +214,9 @@
         transition: all 0.3s ease;
         position: relative;
       }
-
-      nav.scrolled .nav-menu a {
+      header.scrolled .nav-menu a {
         color: var(--dark);
       }
-
       .nav-menu a::after {
         content: "";
         position: absolute;
@@ -145,18 +227,16 @@
         background: var(--primary);
         transition: width 0.3s ease;
       }
-
       .nav-menu a:hover::after {
         width: 100%;
       }
-
       .mobile-menu-btn {
         background: none;
         border: none;
         cursor: pointer;
         padding: 0.5rem;
+        z-index: 1001; /* Ensure it's above other elements */
       }
-
       .hamburger {
         width: 25px;
         height: 2px;
@@ -164,11 +244,9 @@
         position: relative;
         transition: all 0.3s ease;
       }
-
-      nav.scrolled .hamburger {
+      header.scrolled .hamburger {
         background: var(--dark);
       }
-
       .hamburger::before,
       .hamburger::after {
         content: "";
@@ -178,38 +256,31 @@
         background: white;
         transition: all 0.3s ease;
       }
-
-      nav.scrolled .hamburger::before,
-      nav.scrolled .hamburger::after {
+      header.scrolled .hamburger::before,
+      header.scrolled .hamburger::after {
         background: var(--dark);
       }
-
       .hamburger::before {
         top: -8px;
       }
-
       .hamburger::after {
         bottom: -8px;
       }
-
       .mobile-menu-btn.active .hamburger {
         background: transparent;
       }
-
       .mobile-menu-btn.active .hamburger::before {
         transform: rotate(45deg);
         top: 0;
       }
-
       .mobile-menu-btn.active .hamburger::after {
         transform: rotate(-45deg);
         bottom: 0;
       }
-
       /* Mobile Menu */
       .mobile-menu {
         position: fixed;
-        top: 75px; /* Adjusted for larger logo */
+        top: 80px; /* Adjusted for larger logo */
         left: 0;
         width: 100%;
         background: rgba(255, 255, 255, 0.98);
@@ -220,16 +291,13 @@
         border-radius: 0 0 20px 20px;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
       }
-
       .mobile-menu.active {
         transform: translateY(0);
       }
-
       .mobile-menu ul {
         list-style: none;
         padding: 2rem;
       }
-
       .mobile-menu a {
         color: var(--dark);
         text-decoration: none;
@@ -239,12 +307,10 @@
         border-bottom: 1px solid rgba(0, 0, 0, 0.05);
         transition: all 0.3s ease;
       }
-
       .mobile-menu a:hover {
         background: rgba(99, 102, 241, 0.1);
         padding-left: 2rem;
       }
-
       /* Hero Section */
       .hero {
         position: relative;
@@ -255,13 +321,11 @@
         padding: 4rem 1rem 2rem;
         overflow: hidden;
       }
-
       .hero-content {
         text-align: center;
         z-index: 10;
         animation: heroFadeIn 1s ease-out;
       }
-
       @keyframes heroFadeIn {
         from {
           opacity: 0;
@@ -272,7 +336,6 @@
           transform: translateY(0);
         }
       }
-
       .hero-image {
         width: 200px;
         height: 200px;
@@ -284,7 +347,6 @@
         margin-bottom: 2rem;
         animation: imageFloat 4s ease-in-out infinite;
       }
-
       @keyframes imageFloat {
         0%,
         100% {
@@ -294,7 +356,6 @@
           transform: translateY(-10px) scale(1.02);
         }
       }
-
       .hero h1 {
         font-size: 3rem;
         font-weight: 900;
@@ -305,14 +366,15 @@
         margin-bottom: 1rem;
         text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
       }
-
       .hero .tagline {
         font-size: 1.2rem;
         color: rgba(255, 255, 255, 0.9);
         margin-bottom: 2rem;
         font-weight: 300;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
       }
-
       .cta-button {
         display: inline-block;
         padding: 1rem 2.5rem;
@@ -330,7 +392,6 @@
         position: relative;
         overflow: hidden;
       }
-
       .cta-button::before {
         content: "";
         position: absolute;
@@ -346,22 +407,18 @@
         );
         transition: left 0.5s ease;
       }
-
       .cta-button:hover::before {
         left: 100%;
       }
-
       .cta-button:hover {
         transform: translateY(-3px);
         box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
       }
-
       /* Secondary Hero Image */
       .secondary-hero {
         padding: 3rem 1rem;
         text-align: center;
       }
-
       .secondary-hero img {
         width: 90%;
         max-width: 400px;
@@ -369,7 +426,6 @@
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
         animation: fadeInUp 1s ease-out;
       }
-
       @keyframes fadeInUp {
         from {
           opacity: 0;
@@ -380,7 +436,6 @@
           transform: translateY(0);
         }
       }
-
       /* Services Section */
       .services {
         padding: 4rem 1rem;
@@ -390,7 +445,6 @@
         position: relative;
         z-index: 10;
       }
-
       .section-title {
         text-align: center;
         font-size: 2.5rem;
@@ -405,7 +459,6 @@
         background-clip: text;
         margin-bottom: 3rem;
       }
-
       .services-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -413,7 +466,6 @@
         max-width: 1200px;
         margin: 0 auto;
       }
-
       .service-card {
         background: white;
         border-radius: 20px;
@@ -422,8 +474,9 @@
         transition: all 0.3s ease;
         position: relative;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
       }
-
       .service-card::before {
         content: "";
         position: absolute;
@@ -436,22 +489,18 @@
         transform-origin: left;
         transition: transform 0.3s ease;
       }
-
       .service-card:hover::before {
         transform: scaleX(1);
       }
-
       .service-card:hover {
         transform: translateY(-10px);
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
       }
-
       .service-icon {
         font-size: 3rem;
         margin-bottom: 1rem;
         animation: iconBounce 2s ease-in-out infinite;
       }
-
       @keyframes iconBounce {
         0%,
         100% {
@@ -461,19 +510,17 @@
           transform: translateY(-5px);
         }
       }
-
       .service-card h3 {
         font-size: 1.5rem;
         color: var(--dark);
         margin-bottom: 1rem;
       }
-
       .service-description {
         color: #64748b;
         margin-bottom: 1.5rem;
         line-height: 1.6;
+        flex-grow: 1; /* Pushes price/features down */
       }
-
       .price {
         font-size: 1.8rem;
         font-weight: 900;
@@ -487,18 +534,15 @@
         background-clip: text;
         margin-bottom: 1rem;
       }
-
       .features {
         list-style: none;
       }
-
       .features li {
         padding: 0.5rem 0;
         color: #475569;
         position: relative;
         padding-left: 1.5rem;
       }
-
       .features li::before {
         content: "✓";
         position: absolute;
@@ -506,7 +550,6 @@
         color: var(--accent);
         font-weight: bold;
       }
-
       /* Contact Section */
       .contact {
         background: linear-gradient(
@@ -518,19 +561,16 @@
         color: white;
         text-align: center;
       }
-
       .contact h2 {
         font-size: 2.5rem;
         margin-bottom: 1rem;
       }
-
       .contact-info {
         max-width: 600px;
         margin: 2rem auto;
         display: grid;
         gap: 1.5rem;
       }
-
       .contact-item {
         background: rgba(255, 255, 255, 0.1);
         backdrop-filter: blur(10px);
@@ -539,24 +579,21 @@
         border-radius: 15px;
         transition: all 0.3s ease;
       }
-
       .contact-item:hover {
         background: rgba(255, 255, 255, 0.2);
         transform: scale(1.05);
       }
-
       .contact-item a {
         color: white;
         text-decoration: none;
         font-size: 1.1rem;
       }
-
       .contact-label {
         font-size: 0.9rem;
         opacity: 0.9;
         margin-bottom: 0.5rem;
+        display: block;
       }
-
       /* Footer */
       footer {
         background: var(--dark);
@@ -564,7 +601,6 @@
         padding: 2rem 1rem;
         text-align: center;
       }
-
       /* Scroll to Top Button */
       .scroll-top {
         position: fixed;
@@ -589,52 +625,42 @@
         z-index: 100;
         box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
       }
-
       .scroll-top.visible {
         opacity: 1;
         transform: translateY(0);
       }
-
       .scroll-top:hover {
         transform: translateY(-5px);
         box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
       }
-
       /* Responsive Design */
       @media (min-width: 768px) {
         .nav-menu {
           display: flex;
         }
-
         .mobile-menu-btn {
           display: none;
         }
-
         .hero h1 {
           font-size: 4rem;
         }
-
         .hero-image {
           width: 250px;
           height: 250px;
         }
-
         .services-grid {
           grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
         }
       }
-
       @media (min-width: 1024px) {
         .hero h1 {
           font-size: 5rem;
         }
-
         .hero-image {
           width: 350px; /* Increased size */
           height: 350px; /* Increased size */
         }
       }
-
       /* Loading Animation */
       .loading {
         position: fixed;
@@ -649,12 +675,10 @@
         z-index: 10000;
         transition: opacity 0.5s ease, visibility 0.5s ease;
       }
-
       .loading.hidden {
         opacity: 0;
         visibility: hidden;
       }
-
       .loading-spinner {
         width: 50px;
         height: 50px;
@@ -663,7 +687,6 @@
         border-radius: 50%;
         animation: spin 1s linear infinite;
       }
-
       @keyframes spin {
         0% {
           transform: rotate(0deg);
@@ -681,19 +704,23 @@
 
     <div class="particles" id="particles"></div>
 
-    <nav id="navbar">
-      <div class="nav-container">
-        <img src="logo.png" alt="Gips Lyerje Elektrike" class="logo" />
+    <header id="navbar">
+      <nav class="nav-container">
+        <img
+          src="logo.png"
+          alt="Logo Gips Lyerje Elektrike Tiranë"
+          class="logo"
+        />
         <ul class="nav-menu">
           <li><a href="#home">Kryefaqja</a></li>
           <li><a href="#services">Shërbimet</a></li>
           <li><a href="#contact">Kontakt</a></li>
         </ul>
-        <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
           <div class="hamburger"></div>
         </button>
-      </div>
-    </nav>
+      </nav>
+    </header>
 
     <div class="mobile-menu" id="mobileMenu">
       <ul>
@@ -703,189 +730,207 @@
       </ul>
     </div>
 
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <img src="dito.png" alt="Dito" class="hero-image" />
-        <h1>Gips Lyerje Elektrike</h1>
-        <p class="tagline">
-          Punime Gipsi, Lyerje & Shërbime Elektrike Profesionale
-        </p>
-        <a href="#services" class="cta-button">Zbulo Shërbimet</a>
-      </div>
-    </section>
-
-    <section class="secondary-hero">
-      <img src="dito2.png" alt="Punime gipsi dhe lyerje profesionale" />
-    </section>
-
-    <section class="services" id="services">
-      <h2 class="section-title">Lista e Çmimeve</h2>
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">🏗️</div>
-          <h3>Punime Tavanesh Gipsi</h3>
-          <p class="service-description">
-            Instalim profesional i tavaneve të gipsit me cilësi të lartë dhe
-            finishe perfekte.
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <img
+            src="dito.png"
+            alt="Pronari i Gips Lyerje Elektrike - mjeshtër profesional"
+            class="hero-image"
+          />
+          <h1>Gips Lyerje Elektrike</h1>
+          <p class="tagline">
+            Punime Gipsi, Lyerje & Shërbime Elektrike Profesionale në Tiranë.
+            Transformojmë hapësirën tuaj me cilësi dhe përkushtim.
           </p>
-          <div class="price">2,000 Lekë/m²</div>
-          <ul class="features">
-            <li>Përfshin bazën e materialeve</li>
-            <li>Përfshin punën (haka)</li>
-            <li>Instalim profesional</li>
-            <li>Garanci cilësie</li>
-          </ul>
+          <a href="#services" class="cta-button">Shiko Shërbimet & Çmimet</a>
         </div>
+      </section>
 
-        <div class="service-card">
-          <div class="service-icon">🎨</div>
-          <h3>Patinime</h3>
-          <p class="service-description">
-            Teknika të avancuara patinimesh për një pamje elegante dhe moderne
-            të mureve tuaja.
-          </p>
-          <div class="price">700 Lekë/m²</div>
-          <ul class="features">
-            <li>Përfshin bazën e materialeve</li>
-            <li>Përfshin punën (haka)</li>
-            <li>Teknika moderne</li>
-            <li>Ngjyra premium</li>
-          </ul>
-        </div>
+      <section class="secondary-hero">
+        <img
+          src="dito2.png"
+          alt="Punime gipsi dhe lyerje profesionale në një apartament modern"
+        />
+      </section>
 
-        <div class="service-card">
-          <div class="service-icon">✨</div>
-          <h3>Punime Dekorative</h3>
-          <p class="service-description">
-            Dizajne kreative dhe dekorime të specializuara për të transformuar
-            hapësirat tuaja.
-          </p>
-          <div class="price">1,500 Lekë/m²</div>
-          <ul class="features">
-            <li>Përfshin punën (haka)</li>
-            <li>Përfshin bazën e materialeve</li>
-            <li>Dizajn i personalizuar</li>
-            <li>Materiale premium</li>
-          </ul>
-        </div>
+      <section class="services" id="services">
+        <h2 class="section-title">Shërbimet Tona Profesionale</h2>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">🏗️</div>
+            <h3>Punime Tavanesh Gipsi</h3>
+            <p class="service-description">
+              Instalim profesional i tavaneve të gipsit, ndarje muresh dhe
+              dizajne moderne me cilësi të lartë dhe finishe perfekte.
+            </p>
+            <div class="price">2,000 Lekë/m²</div>
+            <ul class="features">
+              <li>Përfshin bazën e materialeve</li>
+              <li>Përfshin punën (haka)</li>
+              <li>Instalim profesional</li>
+              <li>Garanci cilësie</li>
+            </ul>
+          </article>
 
-        <div class="service-card">
-          <div class="service-icon">🎨</div>
-          <h3>Lyerje e Thjeshtë</h3>
-          <p class="service-description">
-            Lyerje profesionale me të bardhë për një pamje të pastër dhe
-            elegante.
-          </p>
-          <div class="price">100 Lekë/m²</div>
-          <ul class="features">
-            <li>Ngjyrë e bardhë cilësore</li>
-            <li>Përgatitje sipërfaqeje</li>
-            <li>Aplikim profesional</li>
-            <li>Finish i përkryer</li>
-          </ul>
-        </div>
+          <article class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Patinime</h3>
+            <p class="service-description">
+              Teknika të avancuara patinimesh për një pamje elegante dhe moderne
+              të mureve tuaja, duke siguruar një sipërfaqe të lëmuar.
+            </p>
+            <div class="price">700 Lekë/m²</div>
+            <ul class="features">
+              <li>Përfshin bazën e materialeve</li>
+              <li>Përfshin punën (haka)</li>
+              <li>Teknika moderne</li>
+              <li>Ngjyra premium</li>
+            </ul>
+          </article>
 
-        <div class="service-card">
-          <div class="service-icon">🌈</div>
-          <h3>Lyerje me Ngjyra</h3>
-          <p class="service-description">
-            Lyerje me ngjyra të ndryshme për të personalizuar hapësirat tuaja.
-          </p>
-          <div class="price">150 Lekë/m²</div>
-          <ul class="features">
-            <li>Ngjyra premium të zgjedhura</li>
-            <li>Konsulencë ngjyrash</li>
-            <li>Aplikim i saktë</li>
-            <li>Rezultat i qëndrueshëm</li>
-          </ul>
-        </div>
+          <article class="service-card">
+            <div class="service-icon">✨</div>
+            <h3>Punime Dekorative</h3>
+            <p class="service-description">
+              Dizajne kreative dhe dekorime të specializuara si stiuko, rafiaelo
+              dhe teknika të tjera për të transformuar hapësirat tuaja.
+            </p>
+            <div class="price">1,500 Lekë/m²</div>
+            <ul class="features">
+              <li>Përfshin punën (haka)</li>
+              <li>Përfshin bazën e materialeve</li>
+              <li>Dizajn i personalizuar</li>
+              <li>Materiale premium</li>
+            </ul>
+          </article>
 
-        <div class="service-card">
-          <div class="service-icon">🏠</div>
-          <h3>Lyerje e Parë (Hyrje e Re)</h3>
-          <p class="service-description">
-            Lyerje komplette për ambiente të reja ose renovime të plota.
-          </p>
-          <div class="price">200 Lekë/m²</div>
-          <ul class="features">
-            <li>Primer dhe baze</li>
-            <li>Dy shtresa lyerjeje</li>
-            <li>Përgatitje e plotë</li>
-            <li>Garanci e plotë</li>
-          </ul>
-        </div>
+          <article class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Lyerje e Thjeshtë</h3>
+            <p class="service-description">
+              Lyerje profesionale me të bardhë për një pamje të pastër, të
+              ndritshme dhe elegante për muret dhe tavanet tuaja.
+            </p>
+            <div class="price">100 Lekë/m²</div>
+            <ul class="features">
+              <li>Ngjyrë e bardhë cilësore</li>
+              <li>Përgatitje sipërfaqeje</li>
+              <li>Aplikim profesional</li>
+              <li>Finish i përkryer</li>
+            </ul>
+          </article>
 
-        <div class="service-card">
-          <div class="service-icon">🎨</div>
-          <h3>Bojaxhi</h3>
-          <p class="service-description">
-            Shërbime lyerjesh profesionale për interierin dhe eksterierin e
-            objekteve tuaja.
-          </p>
-          <div class="price">Çmim me marrëveshje</div>
-          <ul class="features">
-            <li>Konsulencë falas</li>
-            <li>Materiale cilësore</li>
-            <li>Teknika profesionale</li>
-            <li>Finish i përkryer</li>
-          </ul>
-        </div>
+          <article class="service-card">
+            <div class="service-icon">🌈</div>
+            <h3>Lyerje me Ngjyra</h3>
+            <p class="service-description">
+              Lyerje me ngjyra të ndryshme sipas preferencës suaj për të
+              personalizuar dhe dhënë jetë hapësirave tuaja.
+            </p>
+            <div class="price">150 Lekë/m²</div>
+            <ul class="features">
+              <li>Ngjyra premium të zgjedhura</li>
+              <li>Konsulencë ngjyrash</li>
+              <li>Aplikim i saktë</li>
+              <li>Rezultat i qëndrueshëm</li>
+            </ul>
+          </article>
 
-        <div class="service-card">
-          <div class="service-icon">⚡</div>
-          <h3>Punime Elektrike</h3>
-          <p class="service-description">
-            Instalime dhe riparime elektrike të sigurta dhe në përputhje me
-            standardet.
-          </p>
-          <div class="price">Çmim me marrëveshje</div>
-          <ul class="features">
-            <li>Vlerësim falas</li>
-            <li>Materiale certifikuara</li>
-            <li>Punë e sigurt</li>
-            <li>Garanci shërbimi</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+          <article class="service-card">
+            <div class="service-icon">🏠</div>
+            <h3>Lyerje e Parë (Hyrje e Re)</h3>
+            <p class="service-description">
+              Lyerje komplette për ambiente të reja ose pas rinovimeve të plota,
+              duke përfshirë përgatitjen dhe aplikimin e duhur.
+            </p>
+            <div class="price">200 Lekë/m²</div>
+            <ul class="features">
+              <li>Primer dhe baze</li>
+              <li>Dy shtresa lyerjeje</li>
+              <li>Përgatitje e plotë</li>
+              <li>Garanci e plotë</li>
+            </ul>
+          </article>
 
-    <section class="contact" id="contact">
-      <h2>Kontaktoni me Ne</h2>
-      <p>Jemi gati të realizojmë projektin tuaj me cilësinë më të lartë</p>
-      <div class="contact-info">
-        <div class="contact-item">
-          <div class="contact-label">📞 Telefon</div>
-          <a href="tel:+35569658183">+355 69 658 8183</a>
+          <article class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Bojaxhi</h3>
+            <p class="service-description">
+              Shërbime lyerjesh profesionale për interierin dhe eksterierin e
+              objekteve tuaja, me materiale cilësore dhe teknika moderne.
+            </p>
+            <div class="price">Çmim me marrëveshje</div>
+            <ul class="features">
+              <li>Konsulencë falas</li>
+              <li>Materiale cilësore</li>
+              <li>Teknika profesionale</li>
+              <li>Finish i përkryer</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⚡</div>
+            <h3>Punime Elektrike</h3>
+            <p class="service-description">
+              Instalime dhe riparime elektrike të sigurta dhe në përputhje me
+              standardet, nga prizat tek ndriçimi dhe panelet elektrike.
+            </p>
+            <div class="price">Çmim me marrëveshje</div>
+            <ul class="features">
+              <li>Vlerësim falas</li>
+              <li>Materiale certifikuara</li>
+              <li>Punë e sigurt</li>
+              <li>Garanci shërbimi</li>
+            </ul>
+          </article>
         </div>
-        <div class="contact-item">
-          <div class="contact-label">📧 Email</div>
-          <a href="mailto:indritkapllanaj61@gmail.com"
-            >indritkapllanaj61@gmail.com</a
-          >
+      </section>
+
+      <section class="contact" id="contact">
+        <h2>Kontaktoni Për Një Vlerësim Falas</h2>
+        <p>Jemi gati të realizojmë projektin tuaj me cilësinë më të lartë</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-label">📞 Telefon</span>
+            <a href="tel:+355696588183">+355 69 658 8183</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">📧 Email</span>
+            <a href="mailto:indritkapllanaj61@gmail.com"
+              >indritkapllanaj61@gmail.com</a
+            >
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">📍 Adresa</span>
+            <a
+              href="https://www.google.com/maps/place/Tirana,+Albania"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Tiranë, Shqipëri</a
+            >
+          </div>
         </div>
-        <div class="contact-item">
-          <div class="contact-label">📍 Adresa</div>
-          <a href="#">Tiranë, Shqipëri</a>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <footer>
       <p>
-        &copy; 2025 Gips Lyerje Elektrike. Të gjitha të drejtat e rezervuara.
+        &copy; 2025 Gips Lyerje Elektrike Tiranë. Të gjitha të drejtat e
+        rezervuara.
       </p>
       <p>📞 +355 69 658 8183 | 📧 indritkapllanaj61@gmail.com</p>
     </footer>
 
-    <a href="#home" class="scroll-top" id="scrollTop">
+    <a href="#home" class="scroll-top" id="scrollTop" aria-label="Ngjitu lart">
       <span style="font-size: 24px">↑</span>
     </a>
 
-    <script>
+    <script defer>
+      // Shtohet 'defer' për performancë më të mirë
       // Generate floating particles
       const particlesContainer = document.getElementById("particles");
       const particleCount = 15;
-
       for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement("div");
         particle.className = "particle";
@@ -896,34 +941,29 @@
         particle.style.animationDuration = Math.random() * 20 + 20 + "s";
         particlesContainer.appendChild(particle);
       }
-
       // Hide loading screen
       window.addEventListener("load", () => {
         setTimeout(() => {
           document.getElementById("loading").classList.add("hidden");
         }, 500);
       });
-
       // Mobile menu toggle
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
-
+      const navLinks = document.querySelectorAll(".mobile-menu a, .nav-menu a");
       mobileMenuBtn.addEventListener("click", () => {
         mobileMenuBtn.classList.toggle("active");
         mobileMenu.classList.toggle("active");
       });
-
       // Close mobile menu when link clicked
-      document.querySelectorAll(".mobile-menu a").forEach((link) => {
+      navLinks.forEach((link) => {
         link.addEventListener("click", () => {
           mobileMenuBtn.classList.remove("active");
           mobileMenu.classList.remove("active");
         });
       });
-
       // Navbar scroll effect
       const navbar = document.getElementById("navbar");
-
       window.addEventListener("scroll", () => {
         if (window.scrollY > 50) {
           navbar.classList.add("scrolled");
@@ -931,10 +971,8 @@
           navbar.classList.remove("scrolled");
         }
       });
-
       // Scroll to top button
       const scrollTop = document.getElementById("scrollTop");
-
       window.addEventListener("scroll", () => {
         if (window.scrollY > 300) {
           scrollTop.classList.add("visible");
@@ -942,27 +980,11 @@
           scrollTop.classList.remove("visible");
         }
       });
-
-      // Smooth scrolling for anchor links
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute("href"));
-          if (target) {
-            target.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-          }
-        });
-      });
-
       // Intersection Observer for animations
       const observerOptions = {
         threshold: 0.1,
         rootMargin: "0px 0px -50px 0px",
       };
-
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -971,7 +993,6 @@
           }
         });
       }, observerOptions);
-
       // Observe service cards
       document.querySelectorAll(".service-card").forEach((card) => {
         card.style.opacity = "0";
@@ -979,7 +1000,6 @@
         card.style.transition = "all 0.6s ease";
         observer.observe(card);
       });
-
       // Dynamic gradient animation
       let gradientAngle = 135;
       setInterval(() => {
